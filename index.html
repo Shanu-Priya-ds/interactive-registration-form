@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Interactive Registration Form</title>
   <link rel="stylesheet" href="styles.css"/>
-  <script src="./registration.js"></script>
+  <script defer src="./registration.js"></script>
   
 </head>
 <body>
   <div class="container">
     <h1>Register</h1>
-    <form id="registrationForm" novalidate>
+    <form id="registrationForm">
       <div class="form-group">
         <label for="username">Username:</label>
-        <input type="text" id="username" name="username">
+        <input type="text" id="username" name="username" required>
         <span class="error-message" id="usernameError"></span>
       </div>
       <div class="form-group">
@@ -24,13 +24,13 @@
       </div>
       <div class="form-group">
         <label for="password">Password:</label>
-        <input type="password" id="password" name="password">
+        <input type="password" id="password" name="password" minlength="8" required>
         <small>Password must be at least 8 characters long, include an uppercase letter, a lowercase letter, and a number.</small>
         <span class="error-message" id="passwordError"></span>
       </div>
       <div class="form-group">
         <label for="confirmPassword">Confirm Password:</label>
-        <input type="password" id="confirmPassword" min="8" name="confirmPassword">
+        <input type="password" id="confirmPassword" minlength="8" name="confirmPassword" required>
         <span class="error-message" id="confirmPasswordError"></span>
       </div>
       <button type="submit">Register</button>
