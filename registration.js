@@ -15,36 +15,47 @@ window.onload=()=>{
     }
 }
 
+//event handler for form submit
 formElement.addEventListener('submit', handleFormSubmit);
 
-
-usernameElement.addEventListener('blur', ()=>{
+/** Add Event listeners to the input field when a key is pressed for showing instant validation*/
+usernameElement.addEventListener('keyup', ()=>{
   checkValidity(usernameElement, usernameErrorElement);
 });
 
-emailElement.addEventListener('blur', ()=>{
+emailElement.addEventListener('keyup', ()=>{
     checkValidity(emailElement, emailErrorElement);
 });
 
-passwordElement.addEventListener('blur', ()=>{
-    checkValidity(passwordElement, passwordErrorElement);
-})
+passwordElement.addEventListener('keyup',()=>{
+     checkValidity(passwordElement, passwordErrorElement);
+});
 
-confirmPasswordelement.addEventListener('blur',()=>{
+confirmPasswordelement.addEventListener('keyup',()=>{
+  
+    //check for html constraint validity
+    checkValidity(confirmPasswordelement, confirmPasswordErrorElement);
+
     //set custom validity
+    customPasswordValidation();
 
+    //confirmPasswordelement.reportValidity();//to update the tooltip with the custom message
+
+});
+
+function customPasswordValidation(){
     //check if the value is same as password 
     if(passwordElement.value!==confirmPasswordelement.value){
-        confirmPasswordErrorElement.innerText = "Password mimatch. Please enter the same password.";
-        confirmPasswordelement.setCustomValidity("Password mimatch. Please enter the same password.");
-    }else{
+        confirmPasswordErrorElement.innerText = "Password mismatch. Please enter the same password.";
+        confirmPasswordelement.setCustomValidity("Password mismatch. Please enter the same password.");
+    }else if(passwordElement.value!=""){
         confirmPasswordelement.setCustomValidity("");
         confirmPasswordErrorElement.innerText = "" ;
     }
+}
 
-    confirmPasswordelement.reportValidity();//to update the tooltip with the custom message
-});
-
+//handles form submit. Validate if the input fields are valid
+//if valid, set the username in the localstorage
 function handleFormSubmit(e){
     console.log(e);
     //prevent page refresh on form submit, that is a default behaviour of html form
@@ -53,12 +64,14 @@ function handleFormSubmit(e){
     const input = document.querySelector('input');
     console.log(input.checkValidity());
 
-    if(input.checkValidity()){
+    if(input.checkValidity()){  
+        //no need of this validity c
         alert("Form submitted successfully.");
         localStorage.setItem("userName", e.target[0].value);//set the username in localstorage 
         //reset the form
         e.target.reset();
-    }else{ //form validation failed
+    }else{ //form validation failed, just print console log the error message.
+      // form submission event won't be triggered if all the fields are marked as required.So, this block is unreachable with current html code.
         console.log(input.validationMessage);
     }
 
@@ -69,7 +82,7 @@ function handleFormSubmit(e){
  * @errorElement is a span element
  */
 function checkValidity(element, errorElement){
-    if(element.checkValidity()){
+    if(element.checkValidity){
         errorElement.innerText = element.validationMessage;
     }else{
         errorElement.innerText = "";
